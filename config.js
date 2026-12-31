@@ -1,0 +1,1 @@
+window.CASHBOOK_API = '';
