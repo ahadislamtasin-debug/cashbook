@@ -88,6 +88,29 @@ h1{font-size:23px;font-weight:600;line-height:1.2}
 .hint{color:var(--soft);font-size:15px;margin-top:10px;min-height:44px;display:flex;align-items:center;gap:10px}
 .link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;color:var(--ink)}
 
+.after{text-align:right}.after b{font-weight:600;font-size:26px;line-height:1.2}
+.dues{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.due h2{display:flex;align-items:center;gap:9px}.due .top p{color:var(--soft);font-size:15px}.due .top>b{font-weight:600;font-size:26px;line-height:1.2}
+.due ul{list-style:none;margin:0;padding:0}
+.due li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 0;border-top:1px solid var(--grid)}
+.due li.new{animation:fresh 2.4s ease-out}
+.due .pn{font-weight:600;overflow-wrap:anywhere}.due .pr{overflow-wrap:anywhere}.due .am{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.due small{font-size:15px;color:var(--soft)}.due .am small{display:block;font-weight:400}.due .late{color:var(--bad)}
+.due .do{display:flex;gap:4px;justify-content:flex-end;align-items:center;align-self:end}
+.due .ed{margin:0}.due .chip{font-weight:600}
+.track{grid-column:1/-1;height:5px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:7px}.track i{display:block;height:100%;border-radius:3px}
+.due li.done .pn,.due li.done .am{font-weight:400;color:var(--soft)}
+.dfoot{display:flex;gap:12px;align-items:center;border-top:1px solid var(--grid);padding-top:14px;flex-wrap:wrap}.dfoot .link{font-size:15px;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.two>.f:only-child,.two.one{grid-template-columns:1fr}
+.help,.sum{color:var(--soft);font-size:15px}
+.mh td:last-child,.me td:last-child{border:0;padding-left:22px;padding-right:22px}
+.mh td{padding-top:20px;padding-bottom:10px}
+.mh div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.mh h3{margin:0;font-size:22px;font-weight:600;line-height:1.2}.mh span{color:var(--soft);font-size:15px}
+.r+.mh td,tbody+tbody .mh td{padding-top:36px}
+.me td{padding-top:14px;padding-bottom:44px}
+.me>td>div{background:var(--sunk);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px 28px;flex-wrap:wrap}
+.me strong{font-weight:600;font-size:18px}.me dl{display:flex;gap:8px 28px;margin:0;flex-wrap:wrap}.me dt{color:var(--soft);font-size:14px;line-height:1.3}.me dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .bar{display:flex;align-items:center;gap:12px;margin:22px 0 14px;flex-wrap:wrap}
 select,input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:46px;padding:9px 14px}
 .bar select{width:auto;padding-right:34px}
@@ -116,7 +139,7 @@ select,input,textarea{width:100%;background:var(--card);border:1px solid var(--l
 table{width:100%;border-collapse:collapse}
 th{font-weight:500;font-size:15px;color:var(--soft);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 td{padding:12px 10px;border-bottom:1px solid var(--grid);vertical-align:top}
-tr:last-child td{border-bottom:0}
+.r:last-child td{border-bottom:0}
 th:first-child,td:first-child{padding-left:22px} th:last-child,td:last-child{padding-right:14px}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .date{white-space:nowrap;color:var(--soft)}
@@ -127,10 +150,10 @@ th:first-child,td:first-child{padding-left:22px} th:last-child,td:last-child{pad
 .bal{color:var(--soft)}
 .ed{border:0;background:none;width:44px;height:44px;margin:-9px 0;border-radius:10px;display:grid;place-items:center;color:var(--soft)}
 .ed svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-tbody tr{transition:background-color .15s}
-tbody tr.new{animation:fresh 2.4s ease-out}
+.r{transition:background-color .15s}
+.r.new{animation:fresh 2.4s ease-out}
 @keyframes fresh{0%,40%{background:var(--sunk)}}
-@media (hover:hover) and (pointer:fine){tbody tr:hover{background:var(--sunk)}.ed:hover{color:var(--ink)}.btn:hover{opacity:.88}.icon:hover{background:var(--sunk)}}
+@media (hover:hover) and (pointer:fine){.r:hover{background:var(--sunk)}.ed:hover{color:var(--ink)}.btn:hover{opacity:.88}.icon:hover{background:var(--sunk)}}
 .empty{padding:34px 22px;color:var(--soft)}
 .more{display:block;margin:10px auto}
 footer{margin-top:20px;color:var(--soft);font-size:15px;display:flex;gap:6px 18px;flex-wrap:wrap}
@@ -165,7 +188,7 @@ form{padding:22px 24px 24px;display:grid;gap:16px}
 [aria-invalid=true]{border-color:var(--bad)}
 .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .acts .btn[type=submit]{flex:1}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--page);border-radius:14px;padding:6px 8px 6px 18px;min-height:52px;display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease);z-index:20;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--page);border-radius:14px;padding:6px 18px;min-height:52px;display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease);z-index:20;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast .link{color:inherit;font-weight:600;padding:0 10px}
 .fab{display:none}
@@ -178,7 +201,7 @@ form{padding:22px 24px 24px;display:grid;gap:16px}
 .gate .pair{display:flex;gap:8px;height:74px}.gate .pair i{border-radius:18px;flex:1.25;background:var(--cash-bg);box-shadow:inset 0 1px 0 var(--edge)}.gate .pair i+i{flex:1;background:var(--bkash-bg)}
 .pass{position:relative}.pass input{padding-right:76px;min-height:54px}.pass button{position:absolute;right:4px;top:5px;border:0;background:none;min-height:44px;padding:0 14px;font-size:15px;color:var(--soft)}
 
-@media (max-width:900px){.charts{grid-template-columns:1fr}}
+@media (max-width:900px){.charts,.dues{grid-template-columns:1fr}}
 @media (max-width:680px){
   .wrap{padding:12px 16px 116px}
   header{margin-bottom:16px;gap:8px}
@@ -188,17 +211,20 @@ form{padding:22px 24px 24px;display:grid;gap:16px}
   .toast{bottom:88px;width:max-content}
   .pockets{gap:8px}.pocket{min-height:150px;padding:16px;border-radius:20px;min-width:42%}
   .sums{margin:0;width:100%;justify-content:space-between;gap:10px}.sums b{font-size:20px}
-  .bar{margin-top:4px}.bar select{width:100%}
+  .bar{margin-top:18px}.bar select{width:100%}
   .card{padding:16px}.list{padding:16px 0 4px}.list .top{padding:0 16px}.list .top input{max-width:none}
   .plot{height:210px}
   thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   table,tbody{display:block}
-  tbody tr{display:grid;grid-template-columns:auto 1fr auto 44px;gap:0 8px;padding:12px 6px 12px 16px;border-bottom:1px solid var(--grid);position:relative}
-  td,td:first-child,td:last-child{display:block;padding:0;border:0}
+  tr{display:block}
+  .r{display:grid;grid-template-columns:auto 1fr auto 44px;gap:0 8px;padding:12px 6px 12px 16px;border-bottom:1px solid var(--grid);position:relative}
+  .r td,.r td:first-child,.r td:last-child{display:block;padding:0;border:0}
   .what{grid-area:1/1/2/3}.date{grid-area:2/1/3/2;font-size:15px}
   .num:empty{display:none}
   .amt{grid-area:1/3/2/4}.bal{grid-area:2/3/3/4;font-size:15px}
-  td:last-child{grid-area:1/4/3/5;align-self:start}
+  .r td:last-child{grid-area:1/4/3/5;align-self:start}
+  .mh td:last-child,.me td:last-child{display:block;padding-left:16px;padding-right:16px}.me dl{width:100%;justify-content:space-between;gap:8px 12px}
+  .total{flex-wrap:wrap}.after{text-align:left}.after b{font-size:22px}
   .wal{grid-area:2/2/3/3;margin-left:6px;font-size:15px;color:var(--soft)}
   .ed{margin:-9px 0 0}
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:94dvh}
@@ -230,12 +256,18 @@ form{padding:22px 24px 24px;display:grid;gap:16px}
   <main id="main" class="load">
     <section class="total" aria-label="Total balance">
       <div><p>Total balance</p><strong id="total">৳0</strong></div>
+      <div class="after" id="after" hidden><p>Once all dues are settled</p><b id="afterv">৳0</b></div>
     </section>
     <section class="pockets" id="pockets" aria-label="Wallets">
       <button class="pocket cash" type="button" data-w="cash" aria-pressed="false"><span class="nm"><i class="dot cash"></i>Cash</span><span><b id="bcash">৳0</b><small id="scash"></small></span></button>
       <button class="pocket bkash" type="button" data-w="bkash" aria-pressed="false"><span class="nm"><i class="dot bkash"></i>bKash</span><span><b id="bbkash">৳0</b><small id="sbkash"></small></span></button>
     </section>
     <p class="hint"><span id="hint">Tap a wallet to see only that one.</span><button class="link" id="both" type="button" hidden>Show both</button></p>
+
+    <div class="dues" id="dues" hidden>
+      <section class="card due" aria-labelledby="hget"><div class="top"><div><h2 id="hget"><i class="dot in"></i>Receivables</h2><p id="nget"></p></div><b id="tget">৳0</b></div><ul id="lget"></ul><div class="dfoot"><button class="btn plain" type="button" data-due="get">Add receivable</button><button class="link" type="button" id="oget" data-old="get" hidden></button></div></section>
+      <section class="card due" aria-labelledby="hpay"><div class="top"><div><h2 id="hpay"><i class="dot out"></i>Payables</h2><p id="npay"></p></div><b id="tpay">৳0</b></div><ul id="lpay"></ul><div class="dfoot"><button class="btn plain" type="button" data-due="pay">Add payable</button><button class="link" type="button" id="opay" data-old="pay" hidden></button></div></section>
+    </div>
 
     <div class="bar">
       <label class="vh" for="period">Period</label>
@@ -254,7 +286,7 @@ form{padding:22px 24px 24px;display:grid;gap:16px}
 
     <section class="card list">
       <div class="top"><h2 id="count">Entries</h2><label class="vh" for="q">Search entries</label><input id="q" type="search" placeholder="Search name, reason or amount" autocomplete="off"></div>
-      <table><thead><tr><th scope="col">Date</th><th scope="col">Details</th><th scope="col">Wallet</th><th scope="col" class="num">Money in</th><th scope="col" class="num">Money out</th><th scope="col" class="num">Balance</th><th><span class="vh">Edit</span></th></tr></thead><tbody id="rows"></tbody></table>
+      <table id="rows"><thead><tr><th scope="col">Date</th><th scope="col">Details</th><th scope="col">Wallet</th><th scope="col" class="num">Money in</th><th scope="col" class="num">Money out</th><th scope="col" class="num">Balance</th><th><span class="vh">Edit</span></th></tr></thead></table>
       <div class="empty" id="empty" hidden></div>
       <button class="btn plain more" id="more" type="button" hidden>Show more</button>
     </section>
@@ -279,6 +311,28 @@ form{padding:22px 24px 24px;display:grid;gap:16px}
     <div class="f"><label for="date">Date</label><div class="when"><button type="button" class="chip" data-d="0">Today</button><button type="button" class="chip" data-d="1">Yesterday</button><input id="date" type="date" aria-describedby="edate"></div><p class="err" id="edate" role="alert"></p></div>
     <p class="err" id="eform" role="alert"></p>
     <div class="acts"><button class="btn warn" type="button" id="del" hidden>Delete</button><button class="btn plain" type="button" id="again">Save and add another</button><button class="btn" type="submit" id="save">Save</button></div>
+  </form>
+</dialog>
+
+<dialog id="ddlg" aria-labelledby="ddt">
+  <form id="dform" novalidate>
+    <div class="dh"><h2 id="ddt">Add receivable</h2><button class="icon" type="button" id="dclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="sum" id="dsum" hidden></p>
+    <fieldset class="seg" id="dkinds"><legend class="vh">Who owes the money</legend>
+      <label><input type="radio" name="dkind" value="get" checked>They owe me</label>
+      <label><input type="radio" name="dkind" value="pay">I owe them</label></fieldset>
+    <div class="f" data-full><label for="dperson">Person</label><input id="dperson" autocomplete="off" maxlength="120" aria-describedby="edperson"><p class="err" id="edperson" role="alert"></p></div>
+    <div class="f"><label for="damount" id="damountL">Amount</label><div class="money"><span aria-hidden="true">৳</span><input id="damount" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="edamount"></div><p class="err" id="edamount" role="alert"></p></div>
+    <div class="f" data-full><label for="dwhy">Reason <em>(optional)</em></label><input id="dwhy" autocomplete="off" maxlength="500"></div>
+    <div class="two"><div class="f"><label for="ddate" id="ddateL">Date</label><input id="ddate" type="date" aria-describedby="eddate"><p class="err" id="eddate" role="alert"></p></div>
+      <div class="f" data-full><label for="ddue">Due date <em>(optional)</em></label><input id="ddue" type="date"></div></div>
+    <div class="f" id="fpaid"><label for="dpaid">Already paid back</label><input id="dpaid" inputmode="decimal" autocomplete="off" aria-describedby="edpaid"><p class="err" id="edpaid" role="alert"></p></div>
+    <div class="f" id="fdw"><span class="lb" id="dwl">Wallet</span><fieldset class="seg" aria-labelledby="dwl">
+      <label><input type="radio" name="dwallet" value="" checked>Neither</label>
+      <label><input type="radio" name="dwallet" value="cash"><i class="dot cash"></i>Cash</label>
+      <label><input type="radio" name="dwallet" value="bkash"><i class="dot bkash"></i>bKash</label></fieldset><p class="help" id="dwh"></p></div>
+    <p class="err" id="edform" role="alert"></p>
+    <div class="acts"><button class="btn warn" type="button" id="ddel" hidden>Delete</button><button class="btn" type="submit" id="dsave">Save</button></div>
   </form>
 </dialog>
 <div class="toast" id="toast"><span id="toastText" role="status"></span><button class="link" id="undo" type="button" hidden>Undo</button></div>
@@ -384,7 +438,7 @@ function draw() {
   const add = k => flow.reduce((s, e) => s + (e.kind === k ? e.amount : 0), 0);
   const i = add('in'), o = add('out');
   $('sin').textContent = taka(i); $('sout').textContent = taka(o); $('snet').textContent = (i > o ? '+' : '') + taka(i - o);
-  drawLine(a, b); drawBars(a, b, flow); drawRows(inside);
+  drawDues(sum); drawLine(a, b); drawBars(a, b, flow); drawRows(inside);
 }
 function nice(max, n) {
   const raw = Math.max(max, 1) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
@@ -476,15 +530,40 @@ function hover(el, W, at, off) {
   el.onpointerenter = enter; el.onpointerdown = enter; el.onpointermove = show;
   el.onpointerleave = el.onpointercancel = () => { tip.style.opacity = 0; off(); };
 }
+const PEN = '<svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2 2 0 013 3L8 19z"/></svg>', HEAD = $('rows').innerHTML;
+const monthName = m => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** Totals for one whole month, whatever period is chosen above. */
+function monthSum(m) {
+  const t = { in: 0, out: 0, open: 0 };
+  for (const w of state.wallets) if (!wallet || w.id === wallet) t.open += w.start;
+  let net = 0;
+  for (const e of all) {
+    if (!mine(e)) continue;
+    const v = e.kind === 'in' ? e.amount : -e.amount, d = e.date.slice(0, 7);
+    if (d < m) t.open += v;
+    else if (d === m) { net += v; if (wallet || !e.move) t[e.kind] += e.amount; }
+  }
+  t.close = t.open + net;
+  return t;
+}
 function drawRows(inside) {
   const q = $('q').value.trim().toLowerCase(), plain = q.replace(/[৳,\s]/g, '');
   const hit = e => !q || (e.text + ' ' + NAMES[e.wallet] + ' ' + long(e.date) + ' ' + e.date).toLowerCase().includes(q) || (/^\d+(\.\d+)?$/.test(plain) && String(e.amount).startsWith(plain));
   const list = inside.filter(hit), cut = list.slice(0, shown);
   $('count').textContent = list.length === 1 ? '1 entry' : list.length + ' entries';
-  $('rows').innerHTML = cut.map(e => {
+  const line = e => {
     const amt = k => e.kind === k ? `<span class="vh">${k === 'in' ? 'Money in' : 'Money out'} </span>${k === 'in' ? '+' : '\u2212'}${taka(e.amount)}` : '';
     const key = e.wallet + '-' + e.kind + '-' + e.row, name = (e.who || e.why || 'entry').slice(0, 60);
-    return `<tr${key === fresh ? ' class="new"' : ''}><td class="date">${long(e.date)}</td><td class="what">${e.who ? `<span class="who">${esc(e.who)}</span>` : ''}${esc(e.why) || (e.who ? '' : '<span class="bal">No reason written</span>')}</td><td class="wal"><i class="dot ${e.wallet}"></i>${NAMES[e.wallet]}</td><td class="num${e.kind === 'in' ? ' amt' : ''}">${amt('in')}</td><td class="num${e.kind === 'out' ? ' amt' : ''}">${amt('out')}</td><td class="num bal">${taka(e.bal)}</td><td><button class="ed" type="button" data-e="${key}" aria-label="Edit ${esc(name)}"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16.500 4.500a2 2 0 013 3L8 19z"/></svg></button></td></tr>`;
+    return `<tr class="r${key === fresh ? ' new' : ''}"><td class="date">${long(e.date)}</td><td class="what">${e.who ? `<span class="who">${esc(e.who)}</span>` : ''}${esc(e.why) || (e.who ? '' : '<span class="bal">No reason written</span>')}</td><td class="wal"><i class="dot ${e.wallet}"></i>${NAMES[e.wallet]}</td><td class="num${e.kind === 'in' ? ' amt' : ''}">${amt('in')}</td><td class="num${e.kind === 'out' ? ' amt' : ''}">${amt('out')}</td><td class="num bal">${taka(e.bal)}</td><td><button class="ed" type="button" data-e="${key}" aria-label="Edit ${esc(name)}">${PEN}</button></td></tr>`;
+  };
+  const months = [];
+  for (const e of cut) { const m = e.date.slice(0, 7); if (!months.length || months[months.length - 1].m !== m) months.push({ m, rows: [] }); months[months.length - 1].rows.push(e); }
+  const now = today().slice(0, 7);
+  $('rows').innerHTML = HEAD + months.map((g, i) => {
+    const t = monthSum(g.m), cutOff = i === months.length - 1 && list.length > shown;   // the month goes on under Show more
+    const head = `<tr class="mh"><td colspan="7"><div><h3>${g.m ? monthName(g.m) : 'No date'}</h3>${g.m ? `<span>Opening balance ${taka(t.open)}</span>` : ''}</div></td></tr>`;
+    const end = g.m && g.m < now && !q && !cutOff ? `<tr class="me"><td colspan="7"><div><strong>End of ${monthName(g.m)}</strong><dl><div><dt>Money in</dt><dd>${taka(t.in)}</dd></div><div><dt>Money out</dt><dd>${taka(t.out)}</dd></div><div><dt>Closing balance</dt><dd>${taka(t.close)}</dd></div></dl></div></td></tr>` : '';
+    return `<tbody>${head}${g.rows.map(line).join('')}${end}</tbody>`;
   }).join('');
   fresh = '';
   $('more').hidden = list.length <= shown;
@@ -492,12 +571,116 @@ function drawRows(inside) {
   if (!list.length) none.innerHTML = q ? `Nothing matches \u201c${esc($('q').value)}\u201d in this period.${$('period').value === 'all' ? '' : ' <button class="link" type="button" data-all>Search all time</button>'}` : 'No entries in this period. Add one, or choose a longer period.';
 }
 
+/* ---------- receivables and payables ---------- */
+const openAll = { get: false, pay: false }, oldOnes = { get: false, pay: false };
+let newDue = '';
+const left = d => round(d.amount - d.paid), dueKey = d => d.kind + d.row;
+function dueText(d) {
+  if (!d.due) return '<small>' + (d.date ? 'Since ' + long(d.date) : 'No due date') + '</small>';
+  const n = Math.round((ms(d.due) - ms(today())) / DAY);
+  return n < 0 ? `<small class="late">Overdue by ${-n === 1 ? '1 day' : -n + ' days'}</small>` : `<small>Due ${n === 0 ? 'today' : n === 1 ? 'tomorrow' : long(d.due)}</small>`;
+}
+function drawDues(sum) {
+  $('dues').hidden = !state.dues;
+  if (!state.dues) { $('after').hidden = true; return; }
+  const totals = {};
+  for (const k of ['get', 'pay']) {
+    const mineAll = state.dues.filter(d => d.kind === k), open = mineAll.filter(d => left(d) > 0), done = mineAll.filter(d => left(d) <= 0);
+    open.sort((a, b) => (a.due || '9') < (b.due || '9') ? -1 : (a.due || '9') > (b.due || '9') ? 1 : a.date < b.date ? -1 : a.date > b.date ? 1 : a.row - b.row);
+    done.sort((a, b) => a.last < b.last ? 1 : a.last > b.last ? -1 : b.row - a.row);
+    totals[k] = open.reduce((s, d) => s + left(d), 0);
+    count($('t' + k), totals[k]);
+    const people = new Set(open.map(d => d.person.toLowerCase())).size, who = people === 1 ? '1 person' : people + ' people';
+    $('n' + k).textContent = !open.length ? (k === 'get' ? 'Nobody owes you right now' : 'You owe nobody right now') : k === 'get' ? who + (people === 1 ? ' owes you' : ' owe you') : 'You owe ' + who;
+    const show = openAll[k] || open.length <= 5 ? open : open.slice(0, 4);
+    const item = d => `<li class="${left(d) <= 0 ? 'done' : ''}${dueKey(d) === newDue ? ' new' : ''}"><div><div class="pn">${esc(d.person)}</div>${d.why ? `<div class="pr">${esc(d.why)}</div>` : ''}${left(d) > 0 ? dueText(d) : `<small>Settled${d.last ? ' on ' + long(d.last) : ''}</small>`}</div>
+      <div class="am">${taka(left(d) > 0 ? left(d) : d.amount)}${left(d) > 0 && d.paid ? `<small>left of ${taka(d.amount)}</small>` : ''}<div class="do"><button class="ed" type="button" data-de="${dueKey(d)}" aria-label="Edit ${esc(d.person)}">${PEN}</button>${left(d) > 0 ? `<button class="chip" type="button" data-dp="${dueKey(d)}" aria-label="${k === 'get' ? 'Record money received from' : 'Record payment to'} ${esc(d.person)}">${k === 'get' ? 'Received' : 'Paid'}</button>` : ''}</div></div>
+      ${left(d) > 0 && d.paid ? `<div class="track"><i style="width:${Math.min(100, d.paid / d.amount * 100)}%;background:var(--${k === 'get' ? 'in' : 'out'})"></i></div>` : ''}</li>`;
+    $('l' + k).innerHTML = show.map(item).join('') + (show.length < open.length ? `<li><button class="link" type="button" data-all-due="${k}">Show all ${open.length}</button></li>` : '') + (oldOnes[k] ? done.map(item).join('') : '');
+    const o = $('o' + k); o.hidden = !done.length; o.textContent = oldOnes[k] ? 'Hide settled' : 'Show settled (' + done.length + ')'; o.setAttribute('aria-expanded', oldOnes[k]);
+  }
+  newDue = '';
+  $('after').hidden = !(totals.get || totals.pay);
+  $('afterv').textContent = taka(sum + totals.get - totals.pay);
+}
+const D = $('dform'); let dmode = 'add', dcur = null;
+const sameDue = d => ({ row: d.row, kind: d.kind, person: d.person, why: d.why, amount: d.amount, date: d.date, due: d.due, paid: d.paid });
+function dueLabels() {
+  const get = D.dkind.value === 'get', pay = dmode === 'pay', w = D.dwallet.value;
+  $('ddt').textContent = pay ? (get ? 'Money received' : 'Money paid') : (dmode === 'edit' ? 'Edit ' : 'Add ') + (get ? 'receivable' : 'payable');
+  $('damountL').textContent = pay ? (get ? 'Amount received' : 'Amount paid') : 'Amount';
+  $('ddateL').textContent = pay ? (get ? 'Received on' : 'Paid on') : get ? 'Date given' : 'Date taken';
+  $('dperson').placeholder = get ? 'Who will pay you' : 'Who you have to pay'; $('dwhy').placeholder = get ? 'What the money was for' : 'Why you owe it';
+  $('dwl').textContent = pay ? (get ? 'Add it to' : 'Pay it from') : get ? 'Take it from a wallet now?' : 'Add it to a wallet now?';
+  $('dwh').textContent = w ? `This also adds an entry in ${NAMES[w]}, so your balance stays right.` : pay ? 'Your wallet balances will not change.' : 'Choose Neither if it is already in your entries, or no money moved.';
+}
+function openDue(mode, d, kind) {
+  if (!state) return;
+  dmode = mode; dcur = d || null; const pay = mode === 'pay';
+  ['dperson', 'damount', 'ddate', 'dpaid'].forEach(k => { $('e' + k).textContent = ''; $(k).removeAttribute('aria-invalid'); }); $('edform').textContent = '';
+  D.dkind.value = d ? d.kind : kind; D.dwallet.value = pay ? store.get('wallet') || 'cash' : '';
+  $('dperson').value = d ? d.person : ''; $('dwhy').value = d ? d.why : ''; $('damount').value = d ? (pay ? left(d) : d.amount) : '';
+  $('ddate').value = pay || !d ? today() : d.date; $('ddue').value = d ? d.due : ''; $('dpaid').value = d ? d.paid : 0;
+  D.querySelectorAll('[data-full]').forEach(x => x.hidden = pay); D.querySelector('.two').classList.toggle('one', pay);
+  $('dkinds').hidden = pay; $('fpaid').hidden = mode !== 'edit'; $('fdw').hidden = mode === 'edit'; $('ddel').hidden = mode !== 'edit';
+  $('dsum').hidden = !pay; if (pay) $('dsum').textContent = (d.kind === 'get' ? d.person + ' owes you ' : 'You owe ' + d.person + ' ') + taka(left(d)) + (d.why ? ' for: ' + d.why : '') + '. Change the amount for a part payment.';
+  $('dsave').textContent = mode === 'edit' ? 'Save changes' : pay ? (d.kind === 'get' ? 'Save received' : 'Save payment') : 'Save';
+  dueLabels(); $('ddlg').showModal(); (pay ? $('damount') : $('dperson')).focus(); if (pay) $('damount').select();
+}
+function dueCheck(k) {
+  const a = worth($('damount').value), p = $('dpaid').value.trim(), pv = worth(p);
+  const m = k === 'dperson' ? (dmode === 'pay' || $('dperson').value.trim() ? '' : 'Enter the person\u2019s name.')
+    : k === 'damount' ? (!a ? 'Enter an amount, for example 250.' : dmode === 'pay' && a > left(dcur) ? 'Only ' + taka(left(dcur)) + ' is left.' : '')
+    : k === 'ddate' ? ($('ddate').value ? '' : 'Choose a date.')
+    : dmode !== 'edit' || !p || /^0+(\.0*)?$/.test(p) ? '' : !pv ? 'Enter an amount, or 0.' : a && pv > a ? 'This cannot be more than the full amount.' : '';
+  $('e' + k).textContent = m; m ? $(k).setAttribute('aria-invalid', true) : $(k).removeAttribute('aria-invalid');
+  return !m;
+}
+function dlock(on) { ['dsave', 'ddel', 'dclose'].forEach(i => $(i).disabled = on); }
+D.onsubmit = async ev => {
+  ev.preventDefault(); if (busy) return;
+  const bad = ['dperson', 'damount', 'ddate', 'dpaid'].filter(k => !dueCheck(k)); if (bad.length) { $(bad[0]).focus(); return; }
+  const k = D.dkind.value, w = D.dwallet.value, amount = worth($('damount').value), person = $('dperson').value.trim(), b = $('dsave'), was = b.textContent;
+  b.textContent = 'Saving'; $('edform').textContent = ''; dlock(true);
+  try {
+    if (dmode === 'pay') {
+      await work('payDue', sameDue(dcur), { amount, date: $('ddate').value, wallet: w });
+      say(taka(amount) + (k === 'get' ? ' received from ' : ' paid to ') + dcur.person + (amount >= left(dcur) ? '. All settled' : ''));
+    } else {
+      const next = { kind: k, person, why: $('dwhy').value.trim(), amount, date: $('ddate').value, due: $('ddue').value, paid: dmode === 'edit' ? worth($('dpaid').value) : 0 };
+      if (dmode === 'edit') await work('editDue', sameDue(dcur), next); else await work('addDue', { ...next, wallet: w });
+      const row = dmode === 'edit' ? dcur.row : Math.max(...state.dues.map(d => d.row));
+      newDue = k + row; openAll[k] = true; draw(); say(dmode === 'edit' ? 'Changes saved' : k === 'get' ? person + ' added to receivables' : person + ' added to payables');
+    }
+    if (w && dmode !== 'edit') { store.set('wallet', w); gleam(w); }
+    $('ddlg').close();
+  } catch (x) { $('edform').textContent = why(x); }
+  b.textContent = was; dlock(false);
+};
+$('ddel').onclick = async () => {
+  if (busy || !dcur) return;
+  const d = dcur; $('ddel').textContent = 'Deleting'; dlock(true);
+  try { await work('deleteDue', sameDue(d)); $('ddlg').close(); say(d.person + ' deleted', async () => { try { await work('addDue', { ...d, wallet: '' }); say('Restored'); } catch (x) { say(why(x)); } }); }
+  catch (x) { $('edform').textContent = why(x); }
+  $('ddel').textContent = 'Delete'; dlock(false);
+};
+$('dclose').onclick = () => $('ddlg').close();
+$('ddlg').addEventListener('cancel', e => { if (busy) e.preventDefault(); });
+$('ddlg').addEventListener('pointerdown', e => { if (e.target === $('ddlg') && !busy && (dmode === 'pay' || !$('dperson').value)) $('ddlg').close(); });
+D.addEventListener('change', dueLabels);
+for (const k of ['dperson', 'damount', 'dpaid']) $(k).addEventListener('input', () => { if ($('e' + k).textContent) dueCheck(k); });
+$('dues').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const v = b.dataset, f = x => state.dues.find(d => dueKey(d) === x);
+  if (v.due) openDue('add', null, v.due); else if (v.de) openDue('edit', f(v.de)); else if (v.dp) openDue('pay', f(v.dp));
+  else if (v.old) { oldOnes[v.old] = !oldOnes[v.old]; draw(); } else if (v.allDue) { openAll[v.allDue] = true; draw(); }
+};
+
 /* ---------- passcode ---------- */
 function gate(on) {
   $('gate').hidden = !on; $('app').hidden = on; document.querySelector('.fab').hidden = on;
   if (!on) return;
   store.drop('key'); store.drop('last'); state = null; all = []; turn++; wallet = ''; counters.clear();
-  $('rows').textContent = ''; $('main').classList.add('load'); if ($('dlg').open) $('dlg').close();
+  $('rows').innerHTML = HEAD; $('lget').textContent = $('lpay').textContent = ''; if ($('ddlg').open) $('ddlg').close(); $('main').classList.add('load'); if ($('dlg').open) $('dlg').close();
   $('pass').value = ''; if (matchMedia('(pointer:fine)').matches) $('pass').focus();
 }
 $('unlock').onsubmit = async e => {
@@ -623,7 +806,7 @@ F.addEventListener('click', e => { const d = e.target.closest('[data-d]'), p = e
 
 /* ---------- page ---------- */
 document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => openForm());
-addEventListener('keydown', e => { if (state && e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !$('dlg').open && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); openForm(); } });
+addEventListener('keydown', e => { if (state && e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !$('dlg').open && !$('ddlg').open && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); openForm(); } });
 $('rows').onclick = e => { const b = e.target.closest('[data-e]'); if (b) openForm(all.find(x => x.wallet + '-' + x.kind + '-' + x.row === b.dataset.e)); };
 $('empty').onclick = e => { if (e.target.closest('[data-all]')) { $('period').value = 'all'; draw(); } };
 $('more').onclick = () => { shown += 60; draw(); };
